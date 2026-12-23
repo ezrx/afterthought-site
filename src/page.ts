@@ -69,5 +69,5 @@ export function renderPage(html: string, lang: Lang): string {
   </section>
 </main>`
 
-  return html.replace('<!--title-->', c.title).replace('<!--description-->', c.description).replace('<!--page-->', () => page)
+  return html.replaceAll('<!--title-->', c.title).replaceAll('<!--description-->', c.description).replace('<!--page-->', () => page)
 }
