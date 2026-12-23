@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#1d2126"/>
+  <!-- trail of small thoughts -->
+  <circle cx="112" cy="408" r="14" fill="#9e9e9e"/>
+  <circle cx="156" cy="356" r="20" fill="#9e9e9e"/>
+  <!-- links -->
+  <g stroke="#5b636d" stroke-width="10" stroke-linecap="round">
+    <line x1="214" y1="292" x2="318" y2="166"/>
+    <line x1="214" y1="292" x2="384" y2="292"/>
+    <line x1="318" y1="166" x2="384" y2="292"/>
+    <line x1="318" y1="166" x2="236" y2="128"/>
+  </g>
+  <!-- organized nodes -->
+  <circle cx="214" cy="292" r="40" fill="#4a90d9"/>
+  <circle cx="318" cy="166" r="52" fill="#f2b630"/>
+  <circle cx="384" cy="292" r="34" fill="#43a047"/>
+  <circle cx="236" cy="128" r="24" fill="#e8743b"/>
+</svg>
