@@ -124,27 +124,31 @@ code { font: 500 0.9em var(--mono); background: #e6ebe9; padding: 0.1em 0.35em; 
 .close { padding-bottom: 3rem; }
 footer { margin-top: 6rem; font-size: 0.95rem; color: var(--muted); }
 
-/* Phones and narrow tablets: the graph gets its own strip on top, text scrolls below it */
+/* Phones and narrow tablets: the graph fills the screen behind the text.
+   Every section opens with a gap where the graph is clear; it fades while text covers it (main.ts). */
 @media (max-width: 860px) {
-  :root { --top: 3.25rem; --stage: 42svh; }
+  :root { --top: 3.25rem; --gap: 56svh; }
   body { font-size: 1.0625rem; }
   .top nav { display: none; }
-  .stage { position: sticky; inset: 0 auto auto; width: 100%; height: var(--stage); z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
-  .stage__static { inset: var(--top) 0 0; width: 100%; height: calc(100% - var(--top)); }
-  main > section { max-width: 36rem; }
-  section, section.hold > div { min-height: 0; padding: 3.5rem 0; }
-  section { min-height: 58svh; scroll-margin-top: var(--stage); }
-  section.hold { min-height: 125svh; }
-  section.hold > div { top: var(--stage); }
-  .hero { justify-content: flex-start; padding-top: 2rem; }
+  .stage { inset: 0 0 auto; height: 100lvh; }
+  .stage__static { inset: 0; width: 100%; height: 88%; opacity: 0.2; }
+  main > section { max-width: 36rem; margin-inline: auto; }
+  section { min-height: 0; padding: var(--gap) 0 3rem; justify-content: flex-start; scroll-margin-top: -24svh; }
+  section.hold { min-height: 0; padding: 78svh 0 3rem; }
+  section.hold[data-state='4'] { padding-top: 105svh; scroll-margin-top: 0; }
+  section.hold > div { position: static; min-height: 0; padding: 0; }
+  .hero { min-height: 100svh; padding: calc(var(--top) + 2rem) 0 0; }
   .hero h1 { width: auto; }
   .hero .lead { margin: 1.25rem 0; font-size: 1.125rem; }
-  .steps li { min-height: 44svh; }
-  .labels .raw, .labels .strong, .labels .area { font-size: 0.8125rem; }
+  .how { padding-top: 24svh; scroll-margin-top: 0; }
+  .how h2 { margin-bottom: 0; }
+  .steps li { min-height: 0; padding: 58svh 0 2rem; }
+  #faq { padding-top: 34svh; scroll-margin-top: -10svh; }
+  .labels .raw, .labels .strong, .labels .area { font-size: 0.875rem; }
   .labels span { font-size: 0.75rem; }
-  .reader { right: 0; width: 100%; bottom: 0.5rem; font-size: 0.75rem; }
+  .reader { right: 0; width: 100%; bottom: auto; top: calc(44lvh + min(50vw, 16rem)); font-size: 0.8125rem; }
   .reader ol { gap: 1rem; margin-top: 0; }
-  .reader li { font-size: 0.875rem; padding-bottom: 0; }
+  .reader li { font-size: 0.9375rem; }
   .talk div { grid-template-columns: 1fr; gap: 0; }
   .path dt { font-size: 0.8125rem; }
   .path dd { font-size: 0.8125rem; }

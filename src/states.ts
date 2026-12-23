@@ -98,17 +98,17 @@ function linkNew(s: State) {
 }
 
 /** Loose thoughts over the whole screen, leaving room for the headline. */
-function hero(toLocal: ToLocal, wide: boolean): State {
+function hero(toLocal: ToLocal, wide: boolean, floor: number): State {
   const s = blank()
   const next = random(41)
-  const spot = (r: (typeof RAW)[number]) => [wide ? r.x : r.x * 1.5 - 0.55, r.y]
+  const spot = (r: (typeof RAW)[number]) => (wide ? [r.x, r.y] : [r.x * 2.4 - 0.98, -0.86 + (floor + 0.78) * ((r.y + 0.4) / 0.82)])
   const spots = RAW.filter((r) => wide || r.small).map(spot)
-  const onLabel = (nx: number, ny: number) => spots.some(([x, y]) => Math.abs(nx - x) < (wide ? 0.19 : 0.5) && Math.abs(ny - y + 0.04) < (wide ? 0.1 : 0.15))
+  const onLabel = (nx: number, ny: number) => spots.some(([x, y]) => Math.abs(nx - x) < (wide ? 0.19 : 0.5) && Math.abs(ny - y + 0.04) < (wide ? 0.1 : 0.05))
   for (let i = 0; i < COUNT; i++) {
     let nx = 0, ny = 0
     do {
       nx = next() * 1.96 - 0.98
-      ny = next() * 1.8 - 0.94
+      ny = wide ? next() * 1.8 - 0.94 : -0.97 + next() * (floor + 0.97)
     } while ((wide && nx < 0.16 && Math.abs(ny + 0.02) < 0.76) || onLabel(nx, ny))
     const [x, y] = toLocal(nx, ny)
     const real = i > 0 && i < COPY
@@ -219,10 +219,10 @@ function icon(): State {
   return s
 }
 
-export function buildStates(toLocal: ToLocal, wide: boolean): State[] {
+export function buildStates(toLocal: ToLocal, wide: boolean, floor: number): State[] {
   const withNew = (s: State) => { linkNew(s); return s }
   return [
-    hero(toLocal, wide), history(), unpacked(), graph(), graph(),
+    hero(toLocal, wide, floor), history(), unpacked(), graph(), graph(),
     step(1), step(2), step(3), shared(), council(), personal(),
     withNew(graph({ alpha: 0.45, edge: 0.12 })), icon(),
   ]

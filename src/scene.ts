@@ -6,6 +6,8 @@ import { buildStates, COUNT, EDGES, FIRST_DUST, LABELS, nodeColors, rgb, type St
 const RAW_COLOR = rgb(COLORS.raw)
 const EDGE_COLOR = rgb('#1d2422')
 const FOV = 30
+/** On phones: vertical middle of the graph, as a share of the stage. */
+export const CENTER = 0.44
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const smooth = (t: number) => t * t * (3 - 2 * t)
@@ -95,14 +97,22 @@ export function createScene(stage: HTMLElement, lang: Lang): GraphScene {
   const pointer = { x: 0, y: 0, active: false }
   const v = new Vector3()
 
+  /** Phones: loose thoughts stay below the hero text. Returns that line in -1..1 screen space. */
+  function heroFloor() {
+    if (wide) return 1
+    const last = document.querySelector('.hero > :last-child')!.getBoundingClientRect()
+    return Math.max(-0.45, 1 - (2 * (last.bottom + window.scrollY + 24)) / height)
+  }
+
   function resize() {
     width = stage.clientWidth
     height = stage.clientHeight
     wide = window.innerWidth > 860
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    const side = Math.min(width / 2 - 12, 256)
     const box = wide
       ? { l: width * 0.52, r: width * 0.96, t: rem * 4.5, b: height * 0.86 }
-      : { l: 12, r: width - 12, t: rem * 3.4, b: height - rem * 3.3 }
+      : { l: width / 2 - side, r: width / 2 + side, t: height * CENTER - side, b: height * CENTER + side }
     scale = Math.min(box.r - box.l, box.b - box.t) / 5.1
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setSize(width, height, false)
@@ -120,7 +130,7 @@ export function createScene(stage: HTMLElement, lang: Lang): GraphScene {
     states = buildStates((nx, ny) => [
       ((nx * width) / 2 - group.position.x) / scale,
       ((ny * height) / 2 - group.position.y) / scale,
-    ], wide)
+    ], wide, heroFloor())
   }
 
   function render(p: number, time: number, moving: boolean) {
